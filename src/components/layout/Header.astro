@@ -1,0 +1,112 @@
+---
+import { Image } from "astro:assets";
+import logo from "../../assets/logo/nv-mont-logo.png";
+import "./Header.css";
+import { navigationItems } from "../../data/navigation";
+
+const currentPath = Astro.url.pathname;
+
+const isActive = (path: string) => {
+  if (path === "/") {
+    return currentPath === "/";
+  }
+
+  return currentPath === path || currentPath.startsWith(`${path}/`);
+};
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- Brand -->
+    <a href="/" class="brand" aria-label="NV Mont – Početna">
+      <div class="brand-logo-wrapper">
+        <Image
+          src={logo}
+          alt="NV Mont"
+          width={220}
+          height={45}
+          class="brand-logo"
+        />
+      </div>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="desktop-nav" aria-label="Glavna navigacija">
+      {navigationItems.map((item) =>
+        item.children ? (
+          <div class:list={["nav-dropdown", { active: isActive(item.href) }]}>
+            <a
+              href={item.href}
+              class:list={[
+                "nav-link",
+                "dropdown-trigger",
+                { active: isActive(item.href) },
+              ]}
+            >
+              {item.label}
+              <span class="dropdown-arrow" aria-hidden="true"></span>
+            </a>
+
+            <div class="dropdown-menu">
+              {item.children.map((child) => (
+                <a href={child.href}>{child.label}</a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a
+            href={item.href}
+            class:list={["nav-link", { active: isActive(item.href) }]}
+          >
+            {item.label}
+          </a>
+        ),
+      )}
+    </nav>
+
+    <!-- Desktop CTA -->
+    <a href="/kontakt" class="header-cta">
+      Kontaktirajte nas
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <!-- Mobile navigation -->
+    <details class="mobile-nav">
+      <summary aria-label="Otvori navigaciju">
+        <span class="sr-only">Otvori navigaciju</span>
+        <span class="menu-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </summary>
+
+      <div class="mobile-nav-panel">
+        <nav aria-label="Mobilna navigacija">
+          {navigationItems.map((item) =>
+            item.children ? (
+              <div class="mobile-nav-group">
+                <a href={item.href}>{item.label}</a>
+
+                <div class="mobile-submenu">
+                  {item.children.map((child) => (
+                    <a href={child.href}>{child.label}</a>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <a href={item.href}>{item.label}</a>
+            ),
+          )}
+
+          <a href="/kontakt" class="mobile-cta">
+            Pozovite nas
+            <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style></style>
