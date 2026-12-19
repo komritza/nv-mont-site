@@ -153,6 +153,7 @@
 @media (max-width: 800px) {
   .services-section {
     padding-top: 20px;
+    padding-bottom: 20px;
   }
   .section-heading h2 {
     font-size: 44px;

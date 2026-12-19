@@ -1,0 +1,75 @@
+---
+import "./Approach.css";
+import Eyebrow from "../ui/Eyebrow.astro";
+
+interface Props {
+  withImage?: boolean;
+}
+
+const { withImage = true } = Astro.props;
+
+const steps = [
+  "Merenje",
+  "Savetovanje i dogovor",
+  "Izrada i priprema",
+  "Profesionalna montaža",
+];
+---
+
+<section class="approach section">
+  <div class:list={["container", "approach-grid", { "no-image": !withImage }]}>
+    <div class="approach-content">
+      <Eyebrow label="NAŠ PRISTUP" />
+
+      <h2>
+        Od prve mere
+        <br />
+        do poslednjeg detalja<span class="accent-text">.</span>
+      </h2>
+
+      <p>
+        Verujemo da dobar projekat počinje dobrim dogovorom. Zato svakom
+        klijentu pristupamo individualno – od prvog razgovora i merenja, preko
+        savetovanja i izbora odgovarajućeg rešenja, do završne montaže.
+      </p>
+
+      <div class="steps">
+        {steps.map((step, index) => (
+          <div class="step">
+            <span class="step-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <h3>{step}</h3>
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {withImage && (
+      <div
+        class="approach-image"
+        role="img"
+        aria-label="Mesto za fotografiju: Izrada i montaža"
+      >
+        <span>Izrada i montaža</span>
+      </div>
+    )}
+  </div>
+</section>
