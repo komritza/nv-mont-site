@@ -1,0 +1,43 @@
+---
+import "./SelectedProjects.css";
+import Eyebrow from "../ui/Eyebrow.astro";
+import ProjectGallery from "./ProjectGallery.astro";
+import { projects } from "../../data/projects";
+---
+
+<section class="section selected-projects">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <Eyebrow label="IZABRANI PROJEKTI" color="var(--color-charcoal)" />
+
+        <h2>
+          Naši radovi govore za nas<span class="accent-text">.</span>
+        </h2>
+
+        <p>Pogledajte deo projekata koje smo realizovali.</p>
+      </div>
+
+      <a class="text-link dark-link" href="/galerija">
+        Pogledajte celu galeriju
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17 17 7" />
+          <path d="M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+
+    <ProjectGallery items={projects.slice(0, 5)} editorial />
+  </div>
+</section>

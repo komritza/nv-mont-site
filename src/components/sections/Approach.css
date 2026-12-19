@@ -1,8 +1,8 @@
 .approach {
   background-color: var(--color-charcoal);
   color: var(--color-white);
-  padding-top: 50px;
-  padding-bottom: 50px;
+  padding-top: 75px;
+  padding-bottom: 75px;
 }
 
 .approach-grid {
@@ -80,8 +80,8 @@
 
 @media (max-width: 800px) {
   .approach {
-    padding-top: 20px;
-    padding-bottom: 20px;
+    padding-top: 35px;
+    padding-bottom: 35px;
   }
   .approach-grid {
     grid-template-columns: 1fr;

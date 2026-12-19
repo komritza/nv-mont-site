@@ -1,0 +1,42 @@
+---
+import "./ProjectGallery.css";
+import type { Project } from "../../data/projects";
+
+interface Props {
+  items: Project[];
+  editorial?: boolean;
+}
+
+const { items, editorial = false } = Astro.props;
+---
+
+<div class:list={["project-grid", { "editorial-grid": editorial }]}>
+  {items.map((project) => (
+    <a
+      class="project-tile"
+      href={`/galerija#${project.id}`}
+      aria-label={`Pogledajte: ${project.label}`}
+    >
+      <div class="project-image-placeholder">
+        <span>{project.label}</span>
+      </div>
+
+      <span class="project-hover" aria-hidden="true">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M7 17 17 7" />
+          <path d="M7 7h10v10" />
+        </svg>
+      </span>
+    </a>
+  ))}
+</div>
