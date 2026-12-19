@@ -1,0 +1,176 @@
+.contact-cta {
+  padding: 77px 0;
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.cta-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.contact-cta h2 {
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 57px;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.6px;
+}
+
+.contact-cta p {
+  margin-top: 23px;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.cta-actions {
+  width: 100%;
+  max-width: 440px;
+}
+
+.cta-phone {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 19px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--border-subtle);
+
+  color: inherit;
+  font-family: var(--font-heading);
+  font-size: 39px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.cta-phone:hover {
+  color: var(--color-brand-orange);
+}
+
+.cta-button-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cta-call-button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background-color: var(--color-brand-red);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.cta-call-button:hover {
+  background-color: #c92d29;
+  transform: translateY(-2px);
+}
+
+.cta-whatsapp-button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 22px;
+
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+
+.cta-whatsapp-button:hover {
+  background-color: var(--color-graphite);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1050px) {
+  .cta-inner {
+    gap: 25px;
+  }
+
+  .contact-cta h2 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 800px) {
+  .cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .cta-actions {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 580px) {
+  .contact-cta {
+    padding: 55px 0;
+  }
+
+  .contact-cta h2 {
+    font-size: 45px;
+  }
+
+  .contact-cta p {
+    font-size: 11px;
+  }
+
+  .cta-phone {
+    font-size: 37px;
+  }
+
+  .cta-button-row {
+    gap: 10px;
+  }
+
+  .cta-call-button,
+  .cta-whatsapp-button {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 22px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 3px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 200ms ease,
+      transform 200ms ease;
+  }
+}
