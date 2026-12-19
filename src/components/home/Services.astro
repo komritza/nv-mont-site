@@ -1,0 +1,101 @@
+---
+import "./Services.css";
+import { services } from "../../data/services";
+import Eyebrow from "../ui/Eyebrow.astro";
+---
+
+<section class="section services-section" id="usluge">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <Eyebrow label="NAŠE USLUGE" color="var(--color-charcoal)" />
+
+        <h2>
+          Rešenja po vašoj meri<span class="accent-text">.</span>
+        </h2>
+      </div>
+
+      <p>
+        Od PVC stolarije do aluminijumskih i metalnih konstrukcija – pružamo
+        kompletna rešenja za vaš dom i poslovni prostor.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      {services.map((service, index) => (
+        <a href={service.path} class="service-card">
+          <div class="service-photo">
+            <div
+              class="service-image-placeholder"
+              role="img"
+              aria-label={`Mesto za fotografiju: ${service.image}`}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="25"
+                height="25"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="m21 15-5-5L5 21" />
+              </svg>
+
+              <span>{service.image}</span>
+            </div>
+
+            <span class="service-number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <span class="service-arrow" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </span>
+          </div>
+
+          <h3>{service.title}</h3>
+
+          <p>{service.description}</p>
+
+          <span class="service-more">
+            Saznajte više
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

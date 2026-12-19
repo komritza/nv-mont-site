@@ -1,0 +1,36 @@
+---
+interface Props {
+  label: string;
+  color?: string;
+}
+
+const { label, color = "var(--color-white)" } = Astro.props;
+---
+
+<span class="eyebrow" style={`--eyebrow-color: ${color}`}>
+  {label}
+</span>
+
+<style>
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+
+    color: var(--eyebrow-color);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    line-height: 1.4;
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: block;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-brand-red);
+  }
+</style>

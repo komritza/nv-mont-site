@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import logo from "../../assets/logo/nv-mont-logo.png";
 import "./Header.css";
 import { navigationItems } from "../../data/navigation";
+import Button from "../ui/Button.astro";
 
 const currentPath = Astro.url.pathname;
 
@@ -65,10 +66,7 @@ const isActive = (path: string) => {
     </nav>
 
     <!-- Desktop CTA -->
-    <a href="/kontakt" class="header-cta">
-      Kontaktirajte nas
-      <span aria-hidden="true">↗</span>
-    </a>
+    <Button href="/kontakt" label="Kontaktirajte nas" />
 
     <!-- Mobile navigation -->
     <details class="mobile-nav">
@@ -99,10 +97,7 @@ const isActive = (path: string) => {
             ),
           )}
 
-          <a href="/kontakt" class="mobile-cta">
-            Pozovite nas
-            <span aria-hidden="true">↗</span>
-          </a>
+          <Button href="/kontakt" label="Kontaktirajte nas" />
         </nav>
       </div>
     </details>
