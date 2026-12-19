@@ -1,0 +1,29 @@
+---
+import "./WhyChooseUs.css";
+import Eyebrow from "../ui/Eyebrow.astro";
+import { advantages } from "../../data/advantages";
+---
+
+<section class="advantages section">
+  <div class="container">
+    <Eyebrow label="ZAŠTO NV MONT" color="var(--color-charcoal)" />
+
+    <h2>
+      Dobro rešenje je u detaljima<span class="accent-text">.</span>
+    </h2>
+
+    <div class="advantages-grid">
+      {advantages.map((advantage, index) => (
+        <div class="advantage">
+          <span class="advantage-number">
+            {String(index + 1).padStart(2, "0")}
+            <span aria-hidden="true"></span>
+          </span>
+
+          <h3>{advantage.title}</h3>
+          <p>{advantage.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
