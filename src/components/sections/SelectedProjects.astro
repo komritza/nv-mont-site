@@ -38,6 +38,9 @@ import { projects } from "../../data/projects";
       </a>
     </div>
 
-    <ProjectGallery items={projects.slice(0, 5)} editorial />
+    <ProjectGallery
+      items={projects.filter((project) => project.featured)}
+      editorial
+    />
   </div>
 </section>

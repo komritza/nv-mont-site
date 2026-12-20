@@ -1,6 +1,8 @@
 ---
 import "./Approach.css";
 import Eyebrow from "../ui/Eyebrow.astro";
+import { Image } from "astro:assets";
+import approachImage from "../../assets/approach/izrada-montaza.jpg";
 
 interface Props {
   withImage?: boolean;
@@ -63,12 +65,12 @@ const steps = [
     </div>
 
     {withImage && (
-      <div
-        class="approach-image"
-        role="img"
-        aria-label="Mesto za fotografiju: Izrada i montaža"
-      >
-        <span>Izrada i montaža</span>
+      <div class="approach-image-wrapper">
+        <Image
+          src={approachImage}
+          alt="Izrada i montaža"
+          class="approach-image"
+        />
       </div>
     )}
   </div>

@@ -1,9 +1,14 @@
+import pvcImage from "../assets/projects/pvc-stolarija.jpg";
+import gateImage from "../assets/projects/aluminijumska-kapija.jpg";
+import canopyImage from "../assets/projects/nadstresnica.jpg";
+import steelImage from "../assets/projects/celicna-konstrukcija.jpg";
+
 export const services = [
   {
     id: "pvc",
     path: "/usluge/pvc-stolarija",
     title: "PVC stolarija",
-    image: "PVC prozori",
+    image: pvcImage,
     headline: "PVC stolarija po meri vašeg prostora.",
     description:
       "Prozori, vrata, roletne i komarnici izrađeni prema potrebama vašeg prostora.",
@@ -15,7 +20,7 @@ export const services = [
     id: "ograde",
     path: "/usluge/ograde-kapije-gelenderi",
     title: "Ograde, kapije i gelenderi",
-    image: "Aluminijumska kapija",
+    image: gateImage,
     headline: "Ograde i kapije koje spajaju sigurnost i estetiku.",
     description:
       "Aluminijumska i metalna rešenja koja spajaju funkcionalnost, sigurnost i estetiku.",
@@ -33,7 +38,7 @@ export const services = [
     id: "nadstresnice",
     path: "/usluge/nadstresnice",
     title: "Nadstrešnice",
-    image: "Nadstrešnica",
+    image: canopyImage,
     headline: "Funkcionalne nadstrešnice, izrađene po vašoj meri.",
     description:
       "Praktična i estetska rešenja za terase, dvorišta i parking prostore.",
@@ -49,7 +54,7 @@ export const services = [
     id: "konstrukcije",
     path: "/usluge/celicne-konstrukcije",
     title: "Čelične konstrukcije",
-    image: "Čelična konstrukcija",
+    image: steelImage,
     headline: "Čelične konstrukcije prilagođene vašem projektu.",
     description: "Izrada i montaža čeličnih konstrukcija manjih gabarita.",
     categories: [

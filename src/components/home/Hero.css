@@ -168,6 +168,7 @@
   height: 490px;
   background: var(--color-graphite);
   color: var(--color-text-muted);
+  border-radius: 4px;
 }
 
 .placeholder-center {

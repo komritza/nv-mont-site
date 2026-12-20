@@ -29,13 +29,11 @@
 }
 
 .approach-image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 490px;
-  background-color: var(--color-graphite);
-  color: var(--color-text-muted);
-  font-size: 11px;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
 }
 
 .steps {
@@ -70,6 +68,15 @@
   transition:
     color 200ms ease,
     transform 200ms ease;
+}
+
+.approach-image-wrapper {
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.approach-image:hover {
+  transform: scale(1.04);
 }
 
 @media (max-width: 1050px) {

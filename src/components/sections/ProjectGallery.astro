@@ -1,5 +1,6 @@
 ---
 import "./ProjectGallery.css";
+import { Image } from "astro:assets";
 import type { Project } from "../../data/projects";
 
 interface Props {
@@ -17,9 +18,7 @@ const { items, editorial = false } = Astro.props;
       href={`/galerija#${project.id}`}
       aria-label={`Pogledajte: ${project.label}`}
     >
-      <div class="project-image-placeholder">
-        <span>{project.label}</span>
-      </div>
+      <Image src={project.image} alt={project.label} class="project-image" />
 
       <span class="project-hover" aria-hidden="true">
         <svg
