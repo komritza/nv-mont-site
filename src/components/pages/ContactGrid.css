@@ -83,7 +83,7 @@
   margin-left: auto;
 }
 
-.contact-option:hover h3 {
+a.contact-option:hover h3 {
   color: var(--color-brand-red);
 }
 

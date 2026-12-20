@@ -4,6 +4,11 @@
   gap: 22px;
 }
 
+.project-grid:not(.editorial-grid) .project-tile {
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+}
+
 .editorial-grid {
   grid-template-columns: 1.35fr 1fr 1fr;
   grid-template-rows: 220px 220px;
@@ -59,6 +64,11 @@
 }
 
 @media (max-width: 800px) {
+  .project-grid:not(.editorial-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
   .editorial-grid {
     grid-template-rows: 160px 160px;
     gap: 15px;
@@ -66,6 +76,11 @@
 }
 
 @media (max-width: 580px) {
+  .project-grid:not(.editorial-grid) {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
   .editorial-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: 220px 145px 145px;

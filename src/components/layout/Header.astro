@@ -21,24 +21,36 @@ const isActive = (path: string) => {
 
     <!-- Desktop navigation -->
     <nav class="desktop-nav" aria-label="Glavna navigacija">
-      {navigationItems.map((item) =>
+      {navigationItems.map((item, index) =>
         item.children ? (
-          <div class:list={["nav-dropdown", { active: isActive(item.href) }]}>
-            <a
-              href={item.href}
+          <div
+            class:list={["nav-dropdown", { active: isActive(item.href) }]}
+            data-desktop-dropdown
+          >
+            <button
+              type="button"
               class:list={[
                 "nav-link",
                 "dropdown-trigger",
                 { active: isActive(item.href) },
               ]}
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls={`desktop-dropdown-${index}`}
+              data-desktop-dropdown-trigger
             >
               {item.label}
               <span class="dropdown-arrow" aria-hidden="true"></span>
-            </a>
+            </button>
 
-            <div class="dropdown-menu">
+            <div id={`desktop-dropdown-${index}`} class="dropdown-menu">
               {item.children.map((child) => (
-                <a href={child.href}>{child.label}</a>
+                <a
+                  href={child.href}
+                  class:list={[{ active: isActive(child.href) }]}
+                >
+                  {child.label}
+                </a>
               ))}
             </div>
           </div>
@@ -226,4 +238,81 @@ const isActive = (path: string) => {
       }
     });
   }
+
+  const desktopDropdowns = document.querySelectorAll<HTMLElement>(
+    "[data-desktop-dropdown]",
+  );
+
+  desktopDropdowns.forEach((dropdown) => {
+    const trigger = dropdown.querySelector<HTMLButtonElement>(
+      "[data-desktop-dropdown-trigger]",
+    );
+    if (!trigger) return;
+
+    const setExpanded = (expanded: boolean) => {
+      trigger.setAttribute("aria-expanded", String(expanded));
+    };
+
+    const closeDropdown = (dismissFocus = false) => {
+      dropdown.classList.remove("is-open");
+      if (dismissFocus) {
+        dropdown.setAttribute("data-focus-closed", "");
+      } else {
+        dropdown.removeAttribute("data-focus-closed");
+      }
+      setExpanded(false);
+    };
+
+    trigger.addEventListener("click", () => {
+      const willOpen = !dropdown.classList.contains("is-open");
+      if (willOpen) {
+        dropdown.removeAttribute("data-focus-closed");
+        dropdown.classList.add("is-open");
+        setExpanded(true);
+      } else {
+        closeDropdown(true);
+      }
+    });
+
+    dropdown.addEventListener("mouseenter", () => {
+      dropdown.removeAttribute("data-focus-closed");
+      setExpanded(true);
+    });
+
+    dropdown.addEventListener("mouseleave", () => {
+      if (!dropdown.classList.contains("is-open")) {
+        setExpanded(false);
+      }
+    });
+
+    dropdown.addEventListener("focusin", () => {
+      if (!dropdown.hasAttribute("data-focus-closed")) {
+        setExpanded(true);
+      }
+    });
+
+    dropdown.addEventListener("focusout", (event) => {
+      const nextTarget = event.relatedTarget;
+      if (!(nextTarget instanceof Node) || !dropdown.contains(nextTarget)) {
+        closeDropdown(false);
+      }
+    });
+
+    dropdown.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeDropdown(true);
+        trigger.focus();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        dropdown.classList.contains("is-open") &&
+        event.target instanceof Node &&
+        !dropdown.contains(event.target)
+      ) {
+        closeDropdown(false);
+      }
+    });
+  });
 </script>

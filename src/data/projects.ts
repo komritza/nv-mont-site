@@ -8,6 +8,20 @@ import pvcJoineryAltImage from "../assets/projects/pvc-stolarija-1.jpg";
 import aluminiumGateAltImage from "../assets/projects/aluminijumska-kapija.jpg";
 import canopyImage from "../assets/projects/nadstresnica.jpg";
 import steelStructureImage from "../assets/projects/celicna-konstrukcija.jpg";
+import pvcShuttersImage from "../assets/projects/pvc-stolarija-roletne.jpg";
+import pvcDoorImage from "../assets/projects/pvc-stolarija-vrata.jpg";
+import pvcDoorAltImage from "../assets/projects/pvc-stolarija-vrata-1.jpg";
+import pvcTerraceDoorImage from "../assets/projects/pvc-stolarija-vrata-2.jpg";
+import pvcAnthraciteDoorImage from "../assets/projects/pvc-stolarija-vrata-3.jpg";
+import aluminiumFenceAltImage from "../assets/projects/aluminijumska-ograda-2.jpg";
+import aluminiumSlidingGateImage from "../assets/projects/aluminijumska-ograda-1.jpg";
+import metalSlidingGateImage from "../assets/projects/metalna-ograda-1.jpg";
+import aluminiumWoodGateImage from "../assets/projects/aluminijumska-kapija-3.jpg";
+import aluminiumDoubleGateImage from "../assets/projects/aluminijumska-kapija-4.jpg";
+import metalRailingModernImage from "../assets/projects/metalni-gelenderi-1.jpg";
+import metalRailingWoodHandrailImage from "../assets/projects/metalni-gelenderi-2.jpg";
+import steelStructureAltImage from "../assets/projects/celicna-konstrukcija-1.jpg";
+import steelStructureParkingImage from "../assets/projects/celicna-konstrukcija-2.jpg";
 
 export type ProjectCategory =
   | "pvc-stolarija"
@@ -113,4 +127,108 @@ export const projects: Project[] = [
     image: steelStructureImage,
     featured: false,
   },
+  {
+    id: "pvc-stolarija-roletne",
+    label: "PVC stolarija sa roletnama",
+    category: "pvc-stolarija",
+    image: pvcShuttersImage,
+    featured: false,
+  },
+  {
+    id: "pvc-stolarija-vrata",
+    label: "PVC ulazna vrata",
+    category: "pvc-stolarija",
+    image: pvcDoorImage,
+    featured: false,
+  },
+  {
+    id: "pvc-stolarija-vrata-1",
+    label: "PVC ulazna vrata sa staklenim detaljima",
+    category: "pvc-stolarija",
+    image: pvcDoorAltImage,
+    featured: false,
+  },
+  {
+    id: "pvc-stolarija-vrata-2",
+    label: "Antracit PVC balkonska vrata i prozori",
+    category: "pvc-stolarija",
+    image: pvcTerraceDoorImage,
+    featured: false,
+  },
+  {
+    id: "pvc-stolarija-vrata-3",
+    label: "Antracit PVC ulazna vrata",
+    category: "pvc-stolarija",
+    image: pvcAnthraciteDoorImage,
+    featured: false,
+  },
+  {
+    id: "aluminijumska-ograda-2",
+    label: "Aluminijumska ograda",
+    category: "ograde",
+    image: aluminiumFenceAltImage,
+    featured: false,
+  },
+  {
+    id: "aluminijumska-klizna-kapija",
+    label: "Aluminijumska klizna kapija",
+    category: "kapije",
+    image: aluminiumSlidingGateImage,
+    featured: false,
+  },
+  {
+    id: "metalna-klizna-kapija",
+    label: "Metalna klizna kapija",
+    category: "kapije",
+    image: metalSlidingGateImage,
+    featured: false,
+  },
+  {
+    id: "aluminijumska-kapija-3",
+    label: "Aluminijumska klizna kapija u dekoru drveta",
+    category: "kapije",
+    image: aluminiumWoodGateImage,
+    featured: false,
+  },
+  {
+    id: "aluminijumska-kapija-4",
+    label: "Aluminijumska dvokrilna kapija",
+    category: "kapije",
+    image: aluminiumDoubleGateImage,
+    featured: false,
+  },
+  {
+    id: "metalni-gelenderi-1",
+    label: "Moderni metalni gelenderi",
+    category: "gelenderi",
+    image: metalRailingModernImage,
+    featured: false,
+  },
+  {
+    id: "metalni-gelenderi-2",
+    label: "Metalni gelenderi sa drvenim rukohvatom",
+    category: "gelenderi",
+    image: metalRailingWoodHandrailImage,
+    featured: false,
+  },
+  {
+    id: "celicna-konstrukcija-1",
+    label: "Čelična konstrukcija",
+    category: "celicne-konstrukcije",
+    image: steelStructureAltImage,
+    featured: false,
+  },
+  {
+    id: "celicna-konstrukcija-2",
+    label: "Čelična konstrukcija za parking",
+    category: "celicne-konstrukcije",
+    image: steelStructureParkingImage,
+    featured: false,
+  },
 ];
+
+export function getProjectsByCategories(
+  categories: ProjectCategory[],
+): Project[] {
+  return projects.filter((project) => categories.includes(project.category));
+}

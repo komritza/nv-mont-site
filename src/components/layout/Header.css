@@ -77,6 +77,13 @@
   align-items: center;
 }
 
+.dropdown-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .dropdown-arrow {
   width: 7px;
   height: 7px;
@@ -118,20 +125,23 @@
     color 180ms ease;
 }
 
-.dropdown-menu a:hover {
+.dropdown-menu a:hover,
+.dropdown-menu a.active {
   color: var(--color-brand-orange);
   background-color: rgba(255, 255, 255, 0.05);
 }
 
 .nav-dropdown:hover .dropdown-menu,
-.nav-dropdown:focus-within .dropdown-menu {
+.nav-dropdown:focus-within:not([data-focus-closed]) .dropdown-menu,
+.nav-dropdown.is-open .dropdown-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
 .nav-dropdown:hover .dropdown-arrow,
-.nav-dropdown:focus-within .dropdown-arrow {
+.nav-dropdown:focus-within:not([data-focus-closed]) .dropdown-arrow,
+.nav-dropdown.is-open .dropdown-arrow {
   transform: rotate(225deg);
   top: 2px;
 }
@@ -233,6 +243,7 @@
 
 .mobile-nav-panel nav > a:not(.mobile-cta).active,
 .mobile-submenu-toggle.active,
+.mobile-submenu-toggle[aria-expanded="true"],
 .mobile-submenu a.active {
   color: var(--color-brand-orange);
 }
@@ -277,9 +288,11 @@
   transition: color 180ms ease;
 }
 
-.mobile-nav-panel a:not(.mobile-cta):hover,
-.mobile-submenu-toggle:hover {
-  color: var(--color-brand-orange);
+@media (hover: hover) and (pointer: fine) {
+  .mobile-nav-panel a:not(.mobile-cta):hover,
+  .mobile-submenu-toggle:hover {
+    color: var(--color-brand-orange);
+  }
 }
 
 .mobile-nav-panel a:not(.mobile-cta):focus-visible,

@@ -1,0 +1,29 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import ServicePage from "../../components/services/ServicePage.astro";
+import { services, type Service } from "../../data/services";
+import { getProjectsByCategories } from "../../data/projects";
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const relatedProjects = getProjectsByCategories(service.projectCategories);
+---
+
+<SiteLayout
+  title={`${service.title} | NV Mont`}
+  description={service.description}
+>
+  <main>
+    <ServicePage service={service} relatedProjects={relatedProjects} />
+  </main>
+</SiteLayout>

@@ -1,0 +1,145 @@
+---
+import "./ServicePage.css";
+import { Image } from "astro:assets";
+import type { Service } from "../../data/services";
+import type { Project } from "../../data/projects";
+import Eyebrow from "../ui/Eyebrow.astro";
+import Button from "../ui/Button.astro";
+import ArrowUpRight from "../ui/ArrowUpRight.astro";
+import Approach from "../sections/Approach.astro";
+import ProjectGallery from "../sections/ProjectGallery.astro";
+import ContactCTA from "../sections/ContactCTA.astro";
+
+interface Props {
+  service: Service;
+  relatedProjects: Project[];
+}
+
+const { service, relatedProjects } = Astro.props;
+
+const visibleCategories = service.categories.filter(
+  (category): category is { name: string; image: ImageMetadata } =>
+    category.image !== null,
+);
+
+const hasTrailingPeriod = service.headline.endsWith(".");
+const headlineText = hasTrailingPeriod
+  ? service.headline.slice(0, -1)
+  : service.headline;
+---
+
+<div class="service-page">
+  <!-- Section 1: Hero -->
+  <section class="service-hero">
+    <div class="container">
+      <nav class="service-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Početna</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#usluge">Usluge</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{service.title}</span>
+      </nav>
+
+      <div class="service-hero-grid">
+        <div class="service-hero-content">
+          <Eyebrow label="IZRADA I MONTAŽA PO MERI" />
+
+          <h1>
+            {headlineText}{hasTrailingPeriod && <span class="accent-text">.</span>}
+          </h1>
+
+          <p class="service-hero-description">{service.description}</p>
+
+          <Button
+            href="/kontakt"
+            label="Dogovorite svoj projekat"
+            className="service-hero-cta"
+          />
+        </div>
+
+        <div class="service-hero-media">
+          <Image
+            src={service.image}
+            alt={service.title}
+            class="service-hero-image"
+            widths={[480, 760, 1200]}
+            sizes="(max-width: 850px) 100vw, 46vw"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Service Categories -->
+  <section class="service-categories">
+    <div class="container">
+      <div class="service-section-heading">
+        <div>
+          <Eyebrow label="REŠENJA ZA VAŠ PROSTOR" color="var(--color-charcoal)" />
+
+          <h2>
+            Prilagođeno vama<span class="accent-text">.</span>
+          </h2>
+        </div>
+
+        <p>{service.intro}</p>
+      </div>
+
+      {visibleCategories.length > 0 && (
+        <ul
+          class="service-categories-grid"
+          data-count={visibleCategories.length}
+        >
+          {visibleCategories.map((category, index) => (
+            <li class="service-category-card">
+              <div class="service-category-media">
+                <Image
+                  src={category.image}
+                  alt={`${category.name} — ${service.title}`}
+                  class="service-category-image"
+                  widths={[400, 640, 960]}
+                  sizes="(max-width: 580px) 100vw, (max-width: 1050px) 50vw, 33vw"
+                />
+              </div>
+
+              <div class="service-category-meta">
+                <span class="service-category-number">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{category.name}</h3>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <!-- Section 3: Approach -->
+  <Approach withImage={false} />
+
+  <!-- Section 4: Related Projects -->
+  <section class="service-projects">
+    <div class="container">
+      <div class="service-section-heading">
+        <div>
+          <Eyebrow label="NAŠI RADOVI" color="var(--color-charcoal)" />
+
+          <h2>
+            Detalji koji prave razliku<span class="accent-text">.</span>
+          </h2>
+        </div>
+
+        <a class="text-link service-gallery-link" href="/galerija">
+          Cela galerija
+          <ArrowUpRight size={17} />
+        </a>
+      </div>
+
+      <ProjectGallery items={relatedProjects} />
+    </div>
+  </section>
+
+  <!-- Section 5: Contact CTA -->
+  <ContactCTA />
+</div>
