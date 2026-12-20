@@ -63,7 +63,7 @@
 }
 
 .gallery-section .gallery-meta-count {
-  color: var(--color-text-secondary);
+  color: var(--color-text-muted-dark);
   font-size: 12px;
   white-space: nowrap;
 }

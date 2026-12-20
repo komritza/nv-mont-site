@@ -19,11 +19,7 @@ import "./GalleryLightbox.css";
       </div>
 
       <div class="gallery-lightbox-header-actions">
-        <span
-          class="gallery-lightbox-counter"
-          aria-live="polite"
-          data-lightbox-counter
-        ></span>
+        <span class="gallery-lightbox-counter" data-lightbox-counter></span>
 
         <button
           type="button"
@@ -74,7 +70,7 @@ import "./GalleryLightbox.css";
       </button>
 
       <div class="gallery-lightbox-media">
-        <img src="" alt="" class="gallery-lightbox-image" data-lightbox-image />
+        <img alt="" class="gallery-lightbox-image" data-lightbox-image />
       </div>
 
       <button
@@ -99,5 +95,12 @@ import "./GalleryLightbox.css";
         </svg>
       </button>
     </div>
+
+    <p
+      class="sr-only"
+      aria-live="polite"
+      aria-atomic="true"
+      data-lightbox-status
+    ></p>
   </div>
 </dialog>

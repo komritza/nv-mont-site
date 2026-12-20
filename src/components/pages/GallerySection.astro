@@ -277,7 +277,10 @@ const formatProjectCount = (count: number): string => {
       });
     });
 
+    let handlePopstateLightbox: (() => void) | null = null;
+
     window.addEventListener("popstate", () => {
+      handlePopstateLightbox?.();
       applyFilter(getCategoryFromUrl(), { pushHistory: false });
     });
 
@@ -298,6 +301,9 @@ const formatProjectCount = (count: number): string => {
     const lightboxCounter = dialog?.querySelector<HTMLElement>(
       "[data-lightbox-counter]",
     );
+    const lightboxStatus = dialog?.querySelector<HTMLElement>(
+      "[data-lightbox-status]",
+    );
     const closeButton = dialog?.querySelector<HTMLButtonElement>(
       "[data-lightbox-close]",
     );
@@ -314,12 +320,20 @@ const formatProjectCount = (count: number): string => {
       lightboxTitle &&
       lightboxCategory &&
       lightboxCounter &&
+      lightboxStatus &&
       closeButton &&
       prevButton &&
       nextButton
     ) {
       let currentIndex = 0;
       let openingTrigger: HTMLButtonElement | null = null;
+      let activeHashProjectId: string | null = null;
+
+      handlePopstateLightbox = () => {
+        if (!dialog.open) return;
+        activeHashProjectId = null;
+        dialog.close();
+      };
 
       const getVisibleItems = (): HTMLElement[] =>
         galleryItems.filter((item) => !item.hidden);
@@ -334,23 +348,30 @@ const formatProjectCount = (count: number): string => {
         const src = trigger.dataset.lightboxSrc ?? "";
         const label = trigger.dataset.lightboxLabel ?? "";
         const category = trigger.dataset.projectCategoryLabel ?? "";
+        const hasMultiple = visibleItems.length > 1;
+
+        prevButton.disabled = !hasMultiple;
+        nextButton.disabled = !hasMultiple;
 
         lightboxImage.src = src;
         lightboxImage.alt = label;
         lightboxTitle.textContent = label;
         lightboxCategory.textContent = category;
         lightboxCounter.textContent = `${index + 1} / ${visibleItems.length}`;
+        lightboxStatus.textContent = `${label}, ${category}, ${index + 1} od ${visibleItems.length}`;
       };
 
       const openLightbox = (
         index: number,
         trigger: HTMLButtonElement | null,
+        hashProjectId: string | null = null,
       ) => {
         const visibleItems = getVisibleItems();
         if (visibleItems.length === 0) return;
 
         currentIndex = Math.max(0, Math.min(index, visibleItems.length - 1));
         openingTrigger = trigger;
+        activeHashProjectId = hashProjectId;
         renderSlide(visibleItems, currentIndex);
 
         if (!dialog.open) {
@@ -360,15 +381,25 @@ const formatProjectCount = (count: number): string => {
 
       const stepLightbox = (delta: number) => {
         const visibleItems = getVisibleItems();
-        if (visibleItems.length === 0) return;
+        if (visibleItems.length <= 1) return;
 
         currentIndex =
           (currentIndex + delta + visibleItems.length) % visibleItems.length;
         renderSlide(visibleItems, currentIndex);
       };
 
-      const clearProjectHash = () => {
-        if (!window.location.hash) return;
+      const clearProjectHash = (expectedProjectId: string | null) => {
+        if (!expectedProjectId || !window.location.hash) return;
+
+        let currentHashId: string;
+        try {
+          currentHashId = decodeURIComponent(window.location.hash.slice(1));
+        } catch {
+          return;
+        }
+
+        if (currentHashId !== expectedProjectId) return;
+
         const cleanUrl = `${window.location.pathname}${window.location.search}`;
         window.history.replaceState(window.history.state, "", cleanUrl);
       };
@@ -406,7 +437,9 @@ const formatProjectCount = (count: number): string => {
       });
 
       dialog.addEventListener("keydown", (event) => {
-        if (!dialog.open) return;
+        if (!dialog.open || event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
 
         if (event.key === "ArrowLeft") {
           event.preventDefault();
@@ -418,11 +451,18 @@ const formatProjectCount = (count: number): string => {
       });
 
       dialog.addEventListener("close", () => {
-        clearProjectHash();
-        if (openingTrigger && !openingTrigger.closest("[hidden]")) {
-          openingTrigger.focus();
-        }
+        if (dialog.open) return;
+
+        const triggerToFocus = openingTrigger;
+        const hashIdToClear = activeHashProjectId;
         openingTrigger = null;
+        activeHashProjectId = null;
+
+        clearProjectHash(hashIdToClear);
+
+        if (triggerToFocus && !triggerToFocus.closest("[hidden]")) {
+          triggerToFocus.focus();
+        }
       });
 
       const openFromHash = () => {
@@ -452,7 +492,7 @@ const formatProjectCount = (count: number): string => {
         const trigger = targetItem.querySelector<HTMLButtonElement>(
           "[data-gallery-trigger]",
         );
-        openLightbox(index, trigger);
+        openLightbox(index, trigger, projectId);
       };
 
       window.addEventListener("hashchange", openFromHash);
