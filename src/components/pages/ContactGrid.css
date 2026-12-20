@@ -24,9 +24,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   margin: 32px 0 23px;
   border-bottom: 1px solid var(--border-dark);
   padding-bottom: 22px;
+}
+
+.contact-big-phone svg {
+  flex-shrink: 0;
 }
 
 .contact-main p {
@@ -55,9 +60,11 @@
   flex: 0 0 26px;
 }
 
+.contact-option > div,
 .contact-option-content {
   flex: 1;
   min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .contact-option h3 {
@@ -76,43 +83,158 @@
   margin-left: auto;
 }
 
-.contact-option:hover h3,
-.instagram-pending:hover h3 {
+.contact-option:hover h3 {
   color: var(--color-brand-red);
 }
 
-.contact-option-icon {
-  width: 26px;
-  height: 26px;
-  flex-shrink: 0;
+@media (max-width: 1050px) {
+  .contact-section {
+    padding-bottom: 60px;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .contact-main {
+    padding: 32px;
+  }
+
+  .contact-main h2 {
+    font-size: 40px;
+  }
+
+  .contact-big-phone {
+    font-size: clamp(34px, 4.1vw, 46px);
+    margin: 26px 0 20px;
+    padding-bottom: 18px;
+    white-space: nowrap;
+  }
+
+  .contact-big-phone svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .contact-option {
+    gap: 16px;
+    padding: 20px 0;
+  }
+
+  .contact-option h3 {
+    font-size: 22px;
+  }
 }
 
-.contact-option-arrow {
-  margin-left: auto;
-  flex-shrink: 0;
+@media (max-width: 800px) {
+  .contact-section {
+    padding-bottom: 56px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .contact-main {
+    padding: 36px;
+  }
+
+  .contact-main h2 {
+    font-size: 42px;
+  }
+
+  .contact-big-phone {
+    font-size: clamp(36px, 6.5vw, 48px);
+  }
+
+  .contact-main p {
+    font-size: 13px;
+  }
+
+  .contact-option h3 {
+    font-size: 24px;
+  }
+
+  .contact-option p {
+    font-size: 12px;
+  }
 }
 
-.instagram-pending {
-  position: relative;
-  padding-top: 24px;
+@media (max-width: 580px) {
+  .contact-section {
+    padding-bottom: 48px;
+  }
+
+  .contact-grid {
+    gap: 28px;
+  }
+
+  .contact-main {
+    padding: 28px 24px;
+  }
+
+  .contact-main h2 {
+    font-size: clamp(32px, 8.5vw, 40px);
+  }
+
+  .contact-big-phone {
+    font-size: clamp(30px, 8.5vw, 44px);
+    gap: 12px;
+    min-height: 44px;
+    margin: 24px 0 18px;
+    padding-bottom: 16px;
+  }
+
+  .contact-big-phone svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .contact-main p {
+    margin-bottom: 24px;
+  }
+
+  .contact-option {
+    min-height: 64px;
+    padding: 18px 0;
+  }
+
+  .contact-option h3 {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .contact-option p {
+    line-height: 1.5;
+  }
 }
 
-.instagram-pending .eyebrow {
-  font-size: 8px;
-  margin-bottom: 13px;
-}
+@media (max-width: 430px) {
+  .contact-main {
+    padding: 24px 20px;
+  }
 
-.instagram-pending h3 {
-  font-size: 26px;
-}
+  .contact-big-phone {
+    font-size: clamp(26px, 8vw, 34px);
+  }
 
-.instagram-pending p {
-  font-size: 11px;
-  margin-top: 8px;
-}
+  .contact-big-phone svg {
+    width: 22px;
+    height: 22px;
+  }
 
-.instagram-pending > span:last-child {
-  position: absolute;
-  right: 0;
-  top: 50%;
+  .contact-main .button {
+    width: 100%;
+  }
+
+  .contact-option {
+    gap: 14px;
+    padding: 16px 0;
+  }
+
+  .contact-option h3 {
+    font-size: 20px;
+  }
 }
