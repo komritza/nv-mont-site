@@ -38,12 +38,6 @@
   margin-bottom: 25px;
 }
 
-.footer-logo {
-  display: block;
-  width: 160px;
-  height: auto;
-}
-
 .footer-brand p {
   margin: 0;
   color: var(--color-text-muted);
