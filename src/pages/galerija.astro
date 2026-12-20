@@ -1,0 +1,23 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageIntro from "../components/pages/PageIntro.astro";
+import GallerySection from "../components/pages/GallerySection.astro";
+import ContactCTA from "../components/sections/ContactCTA.astro";
+---
+
+<SiteLayout
+  title="Galerija | NV Mont"
+  description="Pogledajte projekte koje smo realizovali: PVC stolarija, ograde, kapije, gelenderi, nadstrešnice i čelične konstrukcije."
+>
+  <main>
+    <PageIntro
+      eyebrow="PRECIZNOST. POSVEĆENOST. REZULTAT."
+      eyebrowColor="var(--color-charcoal)"
+      title={"Naši radovi<span class='accent-text'>.</span>"}
+      description="Pogledajte projekte koje smo realizovali."
+      breadcrumbCurrent="Galerija"
+    />
+    <GallerySection />
+    <ContactCTA />
+  </main>
+</SiteLayout>

@@ -1,0 +1,462 @@
+---
+import "./GallerySection.css";
+import { Image, getImage } from "astro:assets";
+import ArrowUpRight from "../ui/ArrowUpRight.astro";
+import GalleryLightbox from "./GalleryLightbox.astro";
+import {
+  projects,
+  galleryCategories,
+  type GalleryCategorySlug,
+} from "../../data/projects";
+
+const categoryLabelMap = Object.fromEntries(
+  galleryCategories.map((category) => [category.slug, category.label]),
+) as Record<GalleryCategorySlug, string>;
+
+const validCategorySlugs = galleryCategories.map((category) => category.slug);
+
+const galleryProjects = await Promise.all(
+  projects.map(async (project) => {
+    const lightboxImage = await getImage({
+      src: project.image,
+      width: Math.min(1600, project.image.width),
+      format: "webp",
+    });
+
+    return {
+      ...project,
+      lightboxSrc: lightboxImage.src,
+    };
+  }),
+);
+
+const formatProjectCount = (count: number): string => {
+  const mod100 = count % 100;
+  const mod10 = count % 10;
+
+  if (mod10 === 1 && mod100 !== 11) {
+    return `${count} projekat`;
+  }
+
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+    return `${count} projekta`;
+  }
+
+  return `${count} projekata`;
+};
+---
+
+<section class="gallery-section" data-gallery-section>
+  <div class="container">
+    <div
+      class="gallery-filters"
+      role="group"
+      aria-label="Filtriranje projekata po kategoriji"
+    >
+      {
+        galleryCategories.map((category) => (
+          <button
+            type="button"
+            class:list={[
+              "gallery-filter",
+              { "is-active": category.slug === "sve" },
+            ]}
+            data-filter={category.slug}
+            data-label={category.label}
+            aria-pressed={category.slug === "sve" ? "true" : "false"}
+          >
+            {category.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="gallery-meta" aria-live="polite" aria-atomic="true">
+      <span class="gallery-meta-category" data-gallery-category-label>
+        {categoryLabelMap.sve}
+      </span>
+      <span class="gallery-meta-count" data-gallery-count>
+        {formatProjectCount(projects.length)}
+      </span>
+    </div>
+
+    <ul class="gallery-grid" data-gallery-grid>
+      {
+        galleryProjects.map((project) => (
+          <li
+            class="gallery-item"
+            data-gallery-item
+            data-project-id={project.id}
+            data-category={project.category}
+          >
+            <button
+              type="button"
+              class="gallery-card"
+              data-gallery-trigger
+              data-lightbox-src={project.lightboxSrc}
+              data-lightbox-label={project.label}
+              data-project-category-label={categoryLabelMap[project.category]}
+              aria-label={`${project.label} — ${categoryLabelMap[project.category]}`}
+            >
+              <span class="gallery-card-media">
+                <Image
+                  src={project.image}
+                  alt={project.label}
+                  class="gallery-card-image"
+                  widths={[400, 640, 960]}
+                  sizes="(max-width: 800px) 50vw, 33vw"
+                />
+              </span>
+
+              <span class="gallery-card-hover" aria-hidden="true">
+                <ArrowUpRight size={20} />
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <GalleryLightbox />
+</section>
+
+<script is:inline define:vars={{ validCategorySlugs, categoryLabelMap }}>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("kategorija");
+    if (!param || param === "sve" || !validCategorySlugs.includes(param)) {
+      return;
+    }
+
+    const section = document.querySelector("[data-gallery-section]");
+    if (!section) return;
+
+    let visibleCount = 0;
+    section.querySelectorAll("[data-gallery-item]").forEach((item) => {
+      const matches = item.getAttribute("data-category") === param;
+      item.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+
+    section.querySelectorAll("[data-filter]").forEach((button) => {
+      const isActive = button.getAttribute("data-filter") === param;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+
+    const categoryEl = section.querySelector("[data-gallery-category-label]");
+    const countEl = section.querySelector("[data-gallery-count]");
+    if (categoryEl) {
+      categoryEl.textContent = categoryLabelMap[param] ?? categoryLabelMap.sve;
+    }
+    if (countEl) {
+      const mod100 = visibleCount % 100;
+      const mod10 = visibleCount % 10;
+      const noun =
+        mod10 === 1 && mod100 !== 11
+          ? "projekat"
+          : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
+            ? "projekta"
+            : "projekata";
+      countEl.textContent = `${visibleCount} ${noun}`;
+    }
+  })();
+</script>
+
+<script>
+  import type { GalleryCategorySlug } from "../../data/projects";
+
+  const section = document.querySelector<HTMLElement>("[data-gallery-section]");
+
+  if (section) {
+    const filterButtons = Array.from(
+      section.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+    );
+    const galleryItems = Array.from(
+      section.querySelectorAll<HTMLElement>("[data-gallery-item]"),
+    );
+    const categoryLabelEl = section.querySelector<HTMLElement>(
+      "[data-gallery-category-label]",
+    );
+    const countEl = section.querySelector<HTMLElement>("[data-gallery-count]");
+
+    const categoryMap = new Map<GalleryCategorySlug, string>();
+    filterButtons.forEach((button) => {
+      const slug = button.dataset.filter as GalleryCategorySlug | undefined;
+      const label = button.dataset.label;
+      if (slug && label) {
+        categoryMap.set(slug, label);
+      }
+    });
+
+    const isValidCategory = (
+      value: string | null,
+    ): value is GalleryCategorySlug => {
+      return value !== null && categoryMap.has(value as GalleryCategorySlug);
+    };
+
+    const formatProjectCount = (count: number): string => {
+      const mod100 = count % 100;
+      const mod10 = count % 10;
+
+      if (mod10 === 1 && mod100 !== 11) {
+        return `${count} projekat`;
+      }
+
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+        return `${count} projekta`;
+      }
+
+      return `${count} projekata`;
+    };
+
+    const getCategoryFromUrl = (): GalleryCategorySlug => {
+      const param = new URLSearchParams(window.location.search).get(
+        "kategorija",
+      );
+      return isValidCategory(param) ? param : "sve";
+    };
+
+    const buildCategoryUrl = (category: GalleryCategorySlug): string => {
+      const url = new URL(window.location.href);
+      if (category === "sve") {
+        url.searchParams.delete("kategorija");
+      } else {
+        url.searchParams.set("kategorija", category);
+      }
+      return `${url.pathname}${url.search}${url.hash}`;
+    };
+
+    const applyFilter = (
+      category: GalleryCategorySlug,
+      options: { pushHistory: boolean; replaceHistory?: boolean },
+    ) => {
+      let visibleCount = 0;
+
+      galleryItems.forEach((item) => {
+        const itemCategory = item.dataset.category;
+        const isVisible = category === "sve" || itemCategory === category;
+        item.hidden = !isVisible;
+        if (isVisible) {
+          visibleCount += 1;
+        }
+      });
+
+      filterButtons.forEach((button) => {
+        const isActive = button.dataset.filter === category;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+
+      if (categoryLabelEl) {
+        categoryLabelEl.textContent = categoryMap.get(category) ?? "Sve";
+      }
+
+      if (countEl) {
+        countEl.textContent = formatProjectCount(visibleCount);
+      }
+
+      if (options.pushHistory || options.replaceHistory) {
+        const nextUrl = buildCategoryUrl(category);
+        const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        if (nextUrl !== currentUrl) {
+          if (options.replaceHistory) {
+            window.history.replaceState({ category }, "", nextUrl);
+          } else {
+            window.history.pushState({ category }, "", nextUrl);
+          }
+        }
+      }
+    };
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const slug = button.dataset.filter ?? null;
+        if (!isValidCategory(slug)) return;
+        applyFilter(slug, { pushHistory: true });
+      });
+    });
+
+    window.addEventListener("popstate", () => {
+      applyFilter(getCategoryFromUrl(), { pushHistory: false });
+    });
+
+    applyFilter(getCategoryFromUrl(), { pushHistory: false });
+
+    const dialog = section.querySelector<HTMLDialogElement>(
+      "[data-gallery-lightbox]",
+    );
+    const lightboxImage = dialog?.querySelector<HTMLImageElement>(
+      "[data-lightbox-image]",
+    );
+    const lightboxTitle = dialog?.querySelector<HTMLElement>(
+      "[data-lightbox-title]",
+    );
+    const lightboxCategory = dialog?.querySelector<HTMLElement>(
+      "[data-lightbox-category]",
+    );
+    const lightboxCounter = dialog?.querySelector<HTMLElement>(
+      "[data-lightbox-counter]",
+    );
+    const closeButton = dialog?.querySelector<HTMLButtonElement>(
+      "[data-lightbox-close]",
+    );
+    const prevButton = dialog?.querySelector<HTMLButtonElement>(
+      "[data-lightbox-prev]",
+    );
+    const nextButton = dialog?.querySelector<HTMLButtonElement>(
+      "[data-lightbox-next]",
+    );
+
+    if (
+      dialog &&
+      lightboxImage &&
+      lightboxTitle &&
+      lightboxCategory &&
+      lightboxCounter &&
+      closeButton &&
+      prevButton &&
+      nextButton
+    ) {
+      let currentIndex = 0;
+      let openingTrigger: HTMLButtonElement | null = null;
+
+      const getVisibleItems = (): HTMLElement[] =>
+        galleryItems.filter((item) => !item.hidden);
+
+      const renderSlide = (visibleItems: HTMLElement[], index: number) => {
+        const item = visibleItems[index];
+        const trigger = item?.querySelector<HTMLButtonElement>(
+          "[data-gallery-trigger]",
+        );
+        if (!trigger) return;
+
+        const src = trigger.dataset.lightboxSrc ?? "";
+        const label = trigger.dataset.lightboxLabel ?? "";
+        const category = trigger.dataset.projectCategoryLabel ?? "";
+
+        lightboxImage.src = src;
+        lightboxImage.alt = label;
+        lightboxTitle.textContent = label;
+        lightboxCategory.textContent = category;
+        lightboxCounter.textContent = `${index + 1} / ${visibleItems.length}`;
+      };
+
+      const openLightbox = (
+        index: number,
+        trigger: HTMLButtonElement | null,
+      ) => {
+        const visibleItems = getVisibleItems();
+        if (visibleItems.length === 0) return;
+
+        currentIndex = Math.max(0, Math.min(index, visibleItems.length - 1));
+        openingTrigger = trigger;
+        renderSlide(visibleItems, currentIndex);
+
+        if (!dialog.open) {
+          dialog.showModal();
+        }
+      };
+
+      const stepLightbox = (delta: number) => {
+        const visibleItems = getVisibleItems();
+        if (visibleItems.length === 0) return;
+
+        currentIndex =
+          (currentIndex + delta + visibleItems.length) % visibleItems.length;
+        renderSlide(visibleItems, currentIndex);
+      };
+
+      const clearProjectHash = () => {
+        if (!window.location.hash) return;
+        const cleanUrl = `${window.location.pathname}${window.location.search}`;
+        window.history.replaceState(window.history.state, "", cleanUrl);
+      };
+
+      galleryItems.forEach((item) => {
+        const trigger = item.querySelector<HTMLButtonElement>(
+          "[data-gallery-trigger]",
+        );
+        if (!trigger) return;
+
+        trigger.addEventListener("click", () => {
+          const visibleItems = getVisibleItems();
+          const index = visibleItems.indexOf(item);
+          if (index === -1) return;
+          openLightbox(index, trigger);
+        });
+      });
+
+      prevButton.addEventListener("click", () => {
+        stepLightbox(-1);
+      });
+
+      nextButton.addEventListener("click", () => {
+        stepLightbox(1);
+      });
+
+      closeButton.addEventListener("click", () => {
+        dialog.close();
+      });
+
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+          dialog.close();
+        }
+      });
+
+      dialog.addEventListener("keydown", (event) => {
+        if (!dialog.open) return;
+
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          stepLightbox(-1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          stepLightbox(1);
+        }
+      });
+
+      dialog.addEventListener("close", () => {
+        clearProjectHash();
+        if (openingTrigger && !openingTrigger.closest("[hidden]")) {
+          openingTrigger.focus();
+        }
+        openingTrigger = null;
+      });
+
+      const openFromHash = () => {
+        const rawHash = window.location.hash.slice(1);
+        if (!rawHash) return;
+
+        let projectId: string;
+        try {
+          projectId = decodeURIComponent(rawHash);
+        } catch {
+          return;
+        }
+
+        const targetItem = galleryItems.find(
+          (item) => item.dataset.projectId === projectId,
+        );
+        if (!targetItem) return;
+
+        if (targetItem.hidden) {
+          applyFilter("sve", { pushHistory: false, replaceHistory: true });
+        }
+
+        const visibleItems = getVisibleItems();
+        const index = visibleItems.indexOf(targetItem);
+        if (index === -1) return;
+
+        const trigger = targetItem.querySelector<HTMLButtonElement>(
+          "[data-gallery-trigger]",
+        );
+        openLightbox(index, trigger);
+      };
+
+      window.addEventListener("hashchange", openFromHash);
+      openFromHash();
+    }
+  }
+</script>
