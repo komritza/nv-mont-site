@@ -1,9 +1,8 @@
 ---
-import { Image } from "astro:assets";
-import logo from "../../assets/logo/nv-mont-logo.png";
 import "./Header.css";
 import { navigationItems } from "../../data/navigation";
 import Button from "../ui/Button.astro";
+import Logo from "../ui/Logo.astro";
 
 const currentPath = Astro.url.pathname;
 
@@ -18,18 +17,7 @@ const isActive = (path: string) => {
 
 <header class="site-header">
   <div class="container header-inner">
-    <!-- Brand -->
-    <a href="/" class="brand" aria-label="NV Mont – Početna">
-      <div class="brand-logo-wrapper">
-        <Image
-          src={logo}
-          alt="NV Mont"
-          width={220}
-          height={45}
-          class="brand-logo"
-        />
-      </div>
-    </a>
+    <Logo />
 
     <!-- Desktop navigation -->
     <nav class="desktop-nav" aria-label="Glavna navigacija">

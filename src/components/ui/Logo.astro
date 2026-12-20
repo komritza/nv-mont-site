@@ -1,0 +1,40 @@
+---
+import logo from "../../assets/logo/nv-mont-logo.png";
+import { Image } from "astro:assets";
+---
+
+<a href="/" class="brand" aria-label="NV Mont – Početna">
+  <div class="brand-logo-wrapper">
+    <Image
+      src={logo}
+      alt="NV Mont"
+      width={220}
+      height={45}
+      class="brand-logo"
+    />
+  </div>
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand-logo-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    background-color: var(--color-white);
+    border-radius: 3px;
+  }
+
+  .brand-logo {
+    display: block;
+    width: 160px;
+    height: auto;
+    object-fit: contain;
+  }
+</style>

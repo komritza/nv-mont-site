@@ -1,0 +1,99 @@
+---
+import "./Footer.css";
+
+import { navigationItems } from "../../data/navigation";
+import { services } from "../../data/services";
+import { contact } from "../../data/contact";
+import Logo from "../ui/Logo.astro";
+
+const exploreLinks = navigationItems.filter((item) => item.href !== "/usluge");
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <Logo />
+
+      <p>
+        Izrada i montaža PVC stolarije,
+        <br />
+        aluminijumskih i metalnih rešenja.
+        <br />
+        Vaša želja, naša briga.
+      </p>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-column">
+      <h3>ISTRAŽITE</h3>
+
+      {exploreLinks.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </div>
+
+    <!-- Services -->
+    <div class="footer-column">
+      <h3>NAŠE USLUGE</h3>
+
+      {services.map((service) => (
+        <a href={service.path}>{service.title}</a>
+      ))}
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-column footer-contact">
+      <h3>BUDIMO U KONTAKTU</h3>
+
+      <a href={contact.phoneLink} class="footer-phone">
+        {contact.phone}
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17 17 7" />
+          <path d="M7 7h10v10" />
+        </svg>
+      </a>
+
+      <span>Smederevska Palanka, Srbija</span>
+
+      <div class="social-links">
+        <a href={contact.viberLink} target="_blank" rel="noopener noreferrer">
+          Viber
+        </a>
+        <a
+          href={contact.whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+        <a
+          href={contact.instagramLink}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="container footer-bottom">
+    <span>© {currentYear} NV Mont. Sva prava zadržana.</span>
+    <span>Sa pažnjom. Od ideje do montaže.</span>
+  </div>
+</footer>
