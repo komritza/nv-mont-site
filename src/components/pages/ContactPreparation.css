@@ -1,0 +1,34 @@
+.contact-preparation {
+  padding: 68px 0;
+  background-color: var(--color-light);
+}
+
+.contact-preparation h2 {
+  font-size: 54px;
+  font-weight: 600;
+  line-height: 1.04;
+  margin-bottom: 35px;
+}
+
+.preparation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.preparation-item {
+  display: flex;
+  gap: 14px;
+}
+
+.preparation-item span {
+  color: var(--color-brand-red);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.preparation-item p {
+  font-size: 12px;
+  line-height: 1.6;
+}

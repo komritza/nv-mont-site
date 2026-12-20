@@ -1,0 +1,94 @@
+---
+import "./ContactGrid.css";
+import Eyebrow from "../ui/Eyebrow.astro";
+import Button from "../ui/Button.astro";
+import { contact } from "../../data/contact";
+import ArrowUpRight from "../ui/ArrowUpRight.astro";
+import WhatsAppIcon from "../icons/WhatsAppIcon.astro";
+import ViberIcon from "../icons/ViberIcon.astro";
+import InstagramIcon from "../icons/InstagramIcon.astro";
+import LocationIcon from "../icons/LocationIcon.astro";
+---
+
+<section class="contact-section">
+  <div class="container contact-grid">
+    <div class="contact-main">
+      <Eyebrow
+        label="RAZGOVARAJMO O VAŠEM PROJEKTU"
+        color="var(--color-white)"
+      />
+
+      <h2>
+        Poziv je prvi korak<span class="accent-text">.</span>
+      </h2>
+
+      <a class="contact-big-phone" href={contact.phoneLink}>
+        {contact.phone}
+
+        <ArrowUpRight size={32} />
+      </a>
+
+      <p>
+        Tu smo da saslušamo vaše ideje i zajedno pronađemo odgovarajuće rešenje.
+      </p>
+
+      <Button label="Pozovite nas" href={contact.phoneLink} />
+    </div>
+
+    <div class="contact-options">
+      <a
+        href={contact.whatsappLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-option"
+      >
+        <WhatsAppIcon />
+
+        <div>
+          <h3>WhatsApp</h3>
+          <p>Pošaljite nam poruku ili fotografiju prostora.</p>
+        </div>
+
+        <ArrowUpRight size={20} class="contact-option-arrow" />
+      </a>
+
+      <a href={contact.viberLink} class="contact-option">
+        <ViberIcon />
+
+        <div>
+          <h3>Viber</h3>
+          <p>Pišite nam direktno na Viber.</p>
+        </div>
+
+        <ArrowUpRight size={20} class="contact-option-arrow" />
+      </a>
+
+      <a
+        href={contact.instagramLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-option"
+      >
+        <InstagramIcon />
+
+        <div>
+          <h3>Instagram</h3>
+          <p>Pratite naše radove na Instagramu.</p>
+        </div>
+
+        <ArrowUpRight size={20} class="contact-option-arrow" />
+      </a>
+
+      <div class="contact-option">
+        <LocationIcon />
+
+        <div>
+          <h3>Smederevska Palanka, Srbija</h3>
+          <p>Projekte realizujemo širom Srbije.</p>
+        </div>
+
+        <ArrowUpRight size={20} class="contact-option-arrow" />
+      </div>
+    </div>
+  </div>
+</section>

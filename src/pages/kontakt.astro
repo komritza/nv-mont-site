@@ -1,0 +1,24 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageIntro from "../components/pages/PageIntro.astro";
+import ContactGrid from "../components/pages/ContactGrid.astro";
+import ContactPreparation from "../components/pages/ContactPreparation.astro";
+---
+
+<SiteLayout
+  title="Kontakt | NV Mont"
+  description="Kontaktirajte NV Mont i dogovorite merenje, savetovanje ili ponudu."
+>
+  <main>
+    <PageIntro
+      eyebrow="POČNIMO DOBRIM DOGOVOROM"
+      eyebrowColor="var(--color-charcoal)"
+      title={
+        "Vaša ideja.<br />Naš sledeći projekat<span class='accent-text'>.</span>"
+      }
+      description="Kontaktirajte nas i dogovorite merenje, savetovanje ili ponudu."
+    />
+    <ContactGrid />
+    <ContactPreparation />
+  </main>
+</SiteLayout>

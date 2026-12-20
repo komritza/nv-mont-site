@@ -12,11 +12,14 @@
   --color-graphite: #292d30;
   --color-off-white: #f4f3ef;
   --color-white: #ffffff;
+  --color-dark: #000000;
+  --color-light: #e4e3de;
 
   /* Text colors */
   --color-text-primary: #17191b;
   --color-text-secondary: #777777;
   --color-text-muted: #a5a5a5;
+  --color-text-muted-dark: #5d6165;
 
   /* Typography */
   --font-heading: "Barlow Condensed", sans-serif;
@@ -28,6 +31,8 @@
 
   /* Borders */
   --border-subtle: rgba(255, 255, 255, 0.12);
+  --border: #d4d4d4;
+  --border-dark: #3a3e41;
 }
 
 /* =========================================

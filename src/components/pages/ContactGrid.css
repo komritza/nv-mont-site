@@ -1,0 +1,118 @@
+.contact-section {
+  padding-bottom: 70px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 60px;
+}
+
+.contact-main {
+  padding: 43px;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+.contact-main h2 {
+  font-size: 48px;
+}
+
+.contact-big-phone {
+  font-family: var(--font-heading);
+  font-size: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 32px 0 23px;
+  border-bottom: 1px solid var(--border-dark);
+  padding-bottom: 22px;
+}
+
+.contact-main p {
+  font-size: 12px;
+  margin-bottom: 30px;
+}
+
+.contact-options {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.contact-option {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 23px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-option-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+
+.contact-option-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-option h3 {
+  font-size: 26px;
+  margin-bottom: 9px;
+}
+
+.contact-option p {
+  font-size: 11px;
+}
+
+.contact-option-arrow {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin-left: auto;
+}
+
+.contact-option:hover h3,
+.instagram-pending:hover h3 {
+  color: var(--color-brand-red);
+}
+
+.contact-option-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.contact-option-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.instagram-pending {
+  position: relative;
+  padding-top: 24px;
+}
+
+.instagram-pending .eyebrow {
+  font-size: 8px;
+  margin-bottom: 13px;
+}
+
+.instagram-pending h3 {
+  font-size: 26px;
+}
+
+.instagram-pending p {
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.instagram-pending > span:last-child {
+  position: absolute;
+  right: 0;
+  top: 50%;
+}

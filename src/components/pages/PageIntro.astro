@@ -1,0 +1,29 @@
+---
+import "./PageIntro.css";
+import Eyebrow from "../ui/Eyebrow.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  eyebrowColor?: string;
+}
+
+const { title, eyebrow, description, eyebrowColor } = Astro.props;
+---
+
+<section class="page-intro">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Početna</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Kontakt</span>
+    </nav>
+
+    <Eyebrow label={eyebrow} color={eyebrowColor} />
+
+    <h1 set:html={title} />
+
+    <p>{description}</p>
+  </div>
+</section>
