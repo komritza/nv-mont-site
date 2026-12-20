@@ -36,10 +36,6 @@ export const navigationItems: NavigationLink[] = [
     href: "/galerija",
   },
   {
-    label: "O nama",
-    href: "/o-nama",
-  },
-  {
     label: "Kontakt",
     href: "/kontakt",
   },
