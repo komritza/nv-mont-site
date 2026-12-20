@@ -54,42 +54,176 @@ const isActive = (path: string) => {
     </nav>
 
     <!-- Desktop CTA -->
-    <Button href="/kontakt" label="Kontaktirajte nas" />
+    <Button
+      href="/kontakt"
+      label="Kontaktirajte nas"
+      className="header-cta"
+    />
 
     <!-- Mobile navigation -->
-    <details class="mobile-nav">
-      <summary aria-label="Otvori navigaciju">
-        <span class="sr-only">Otvori navigaciju</span>
-        <span class="menu-icon">
+    <div class="mobile-nav" data-mobile-nav>
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        aria-label="Otvori navigaciju"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        data-mobile-menu-toggle
+      >
+        <span class="menu-icon" aria-hidden="true">
           <span></span>
           <span></span>
           <span></span>
         </span>
-      </summary>
+      </button>
 
-      <div class="mobile-nav-panel">
+      <div
+        id="mobile-nav-panel"
+        class="mobile-nav-panel"
+        hidden
+        data-mobile-nav-panel
+      >
         <nav aria-label="Mobilna navigacija">
-          {navigationItems.map((item) =>
+          {navigationItems.map((item, index) =>
             item.children ? (
               <div class="mobile-nav-group">
-                <a href={item.href}>{item.label}</a>
+                <button
+                  type="button"
+                  class:list={[
+                    "mobile-submenu-toggle",
+                    { active: isActive(item.href) },
+                  ]}
+                  aria-expanded="false"
+                  aria-controls={`mobile-submenu-${index}`}
+                  data-mobile-submenu-toggle
+                >
+                  <span>{item.label}</span>
+                  <span class="mobile-submenu-arrow" aria-hidden="true"></span>
+                </button>
 
-                <div class="mobile-submenu">
+                <div
+                  id={`mobile-submenu-${index}`}
+                  class="mobile-submenu"
+                  hidden
+                >
                   {item.children.map((child) => (
-                    <a href={child.href}>{child.label}</a>
+                    <a
+                      href={child.href}
+                      class:list={[{ active: isActive(child.href) }]}
+                    >
+                      {child.label}
+                    </a>
                   ))}
                 </div>
               </div>
             ) : (
-              <a href={item.href}>{item.label}</a>
+              <a
+                href={item.href}
+                class:list={[{ active: isActive(item.href) }]}
+              >
+                {item.label}
+              </a>
             ),
           )}
 
-          <Button href="/kontakt" label="Kontaktirajte nas" />
+          <Button
+            href="/kontakt"
+            label="Kontaktirajte nas"
+            className="mobile-cta"
+          />
         </nav>
       </div>
-    </details>
+    </div>
   </div>
 </header>
 
-<style></style>
+<script>
+  const mobileNav = document.querySelector("[data-mobile-nav]");
+  const menuToggle = mobileNav?.querySelector<HTMLButtonElement>(
+    "[data-mobile-menu-toggle]",
+  );
+  const menuPanel = mobileNav?.querySelector<HTMLElement>(
+    "[data-mobile-nav-panel]",
+  );
+
+  if (mobileNav && menuToggle && menuPanel) {
+    const submenuToggles = mobileNav.querySelectorAll<HTMLButtonElement>(
+      "[data-mobile-submenu-toggle]",
+    );
+    const navLinks = menuPanel.querySelectorAll<HTMLAnchorElement>("a");
+
+    const collapseSubmenus = () => {
+      submenuToggles.forEach((button) => {
+        button.setAttribute("aria-expanded", "false");
+        const submenuId = button.getAttribute("aria-controls");
+        const submenu = submenuId ? document.getElementById(submenuId) : null;
+        if (submenu) {
+          submenu.hidden = true;
+        }
+      });
+    };
+
+    const setMenuOpen = (open: boolean, returnFocus = false) => {
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute(
+        "aria-label",
+        open ? "Zatvori navigaciju" : "Otvori navigaciju",
+      );
+      menuPanel.hidden = !open;
+
+      if (!open) {
+        collapseSubmenus();
+        if (returnFocus) {
+          menuToggle.focus();
+        }
+      }
+    };
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      setMenuOpen(!isOpen);
+    });
+
+    submenuToggles.forEach((button) => {
+      button.addEventListener("click", () => {
+        const isExpanded = button.getAttribute("aria-expanded") === "true";
+        const submenuId = button.getAttribute("aria-controls");
+        const submenu = submenuId ? document.getElementById(submenuId) : null;
+
+        button.setAttribute("aria-expanded", String(!isExpanded));
+        if (submenu) {
+          submenu.hidden = isExpanded;
+        }
+      });
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        setMenuOpen(false);
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menuPanel.hidden) {
+        setMenuOpen(false, true);
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        !menuPanel.hidden &&
+        event.target instanceof Node &&
+        !mobileNav.contains(event.target)
+      ) {
+        setMenuOpen(false);
+      }
+    });
+
+    const desktopMedia = window.matchMedia("(min-width: 851px)");
+    desktopMedia.addEventListener("change", (event) => {
+      if (event.matches && !menuPanel.hidden) {
+        setMenuOpen(false);
+      }
+    });
+  }
+</script>
