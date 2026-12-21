@@ -5,4 +5,6 @@ export const contact = {
   viberLink: "viber://chat?number=%2B381641359538",
   instagramHandle: "@stankic2802",
   instagramLink: "https://www.instagram.com/stankic2802/",
+  mapsLink:
+    "https://www.google.com/maps/search/?api=1&query=Smederevska+Palanka,+Srbija",
 };

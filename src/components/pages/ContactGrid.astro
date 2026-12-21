@@ -79,7 +79,12 @@ import LocationIcon from "../icons/LocationIcon.astro";
         <ArrowUpRight size={20} class="contact-option-arrow" />
       </a>
 
-      <div class="contact-option">
+      <a
+        href={contact.mapsLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-option"
+      >
         <LocationIcon />
 
         <div>
@@ -87,7 +92,7 @@ import LocationIcon from "../icons/LocationIcon.astro";
           <p>Projekte realizujemo širom Srbije.</p>
         </div>
         <ArrowUpRight size={20} class="contact-option-arrow" />
-      </div>
+      </a>
     </div>
   </div>
 </section>
