@@ -1,6 +1,10 @@
 ---
 import "./Approach.css";
 import Eyebrow from "../ui/Eyebrow.astro";
+import RulerIcon from "../icons/RulerIcon.astro";
+import HandshakeIcon from "../icons/HandshakeIcon.astro";
+import DraftingCompassIcon from "../icons/DraftingCompassIcon.astro";
+import WrenchIcon from "../icons/WrenchIcon.astro";
 import { Image } from "astro:assets";
 import approachImage from "../../assets/approach/izrada-montaza.jpg";
 
@@ -11,10 +15,10 @@ interface Props {
 const { withImage = true } = Astro.props;
 
 const steps = [
-  "Merenje",
-  "Savetovanje i dogovor",
-  "Izrada i priprema",
-  "Profesionalna montaža",
+  { label: "Merenje", Icon: RulerIcon },
+  { label: "Savetovanje i dogovor", Icon: HandshakeIcon },
+  { label: "Izrada i priprema", Icon: DraftingCompassIcon },
+  { label: "Profesionalna montaža", Icon: WrenchIcon },
 ];
 ---
 
@@ -36,29 +40,15 @@ const steps = [
       </p>
 
       <div class="steps">
-        {steps.map((step, index) => (
+        {steps.map(({ label, Icon }, index) => (
           <div class="step">
             <span class="step-number">
               {String(index + 1).padStart(2, "0")}
             </span>
 
-            <h3>{step}</h3>
+            <h3>{label}</h3>
 
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
+            <Icon size={17} />
           </div>
         ))}
       </div>
