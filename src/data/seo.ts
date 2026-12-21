@@ -10,7 +10,7 @@ export interface BreadcrumbItem {
 
 export const seo = {
   siteName: "NV Mont",
-  siteUrl: "https://www.nv-mont.rs",
+  siteUrl: "https://nv-mont-site.madebymm.workers.dev/",
   locale: "sr_RS",
   defaultTitle: "NV Mont | Vaša želja, naša briga.",
   defaultDescription:
@@ -37,8 +37,7 @@ const BUSINESS_ID = `${seo.siteUrl}/#business`;
 const WEBSITE_ID = `${seo.siteUrl}/#website`;
 
 export function toAbsoluteUrl(path: string): string {
-  const normalized =
-    path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}/`;
+  const normalized = path === "/" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}/`;
   return `${seo.siteUrl}${normalized}`;
 }
 

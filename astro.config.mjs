@@ -4,6 +4,6 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://www.nv-mont.rs",
+  site: "https://nv-mont-site.madebymm.workers.dev",
   integrations: [sitemap()],
 });
