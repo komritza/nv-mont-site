@@ -6,12 +6,23 @@ interface Props {
   href: string;
   className?: string;
   buttonType?: "primary" | "secondary";
+  backgroundColor?: string;
 }
 
-const { label, href, className = "", buttonType = "primary" } = Astro.props;
+const {
+  label,
+  href,
+  className = "",
+  buttonType = "primary",
+  backgroundColor,
+} = Astro.props;
 ---
 
-<a href={href} class:list={["button", `button-${buttonType}`, className]}>
+<a
+  href={href}
+  class:list={["button", `button-${buttonType}`, className]}
+  style={backgroundColor ? `--button-bg: ${backgroundColor}` : undefined}
+>
   {label}
 
   <svg

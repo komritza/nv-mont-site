@@ -32,8 +32,9 @@
 }
 
 .button-secondary {
-  background-color: transparent;
+  background-color: var(--button-bg, transparent);
   border-color: var(--color-white);
+  color: var(--color-white);
 }
 
 .button-secondary:hover {
