@@ -1,6 +1,6 @@
 .advantages {
   padding-top: 15px;
-  padding-bottom: 15px;
+  padding-bottom: 40px;
 }
 
 .advantages h2 {
@@ -64,7 +64,7 @@
 @media (max-width: 800px) {
   .advantages {
     padding-top: 16px;
-    padding-bottom: 48px;
+    padding-bottom: 24px;
   }
 
   .advantages-grid {

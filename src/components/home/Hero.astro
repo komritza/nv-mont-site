@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import Button from "../ui/Button.astro";
 import Eyebrow from "../ui/Eyebrow.astro";
 import "./Hero.css";
+import LocationIcon from "../icons/LocationIcon.astro";
 ---
 
 <section class="hero">
@@ -24,42 +25,14 @@ import "./Hero.css";
 
       <div class="hero-actions">
         <Button href="/#usluge" label="Pogledajte naše usluge" />
-
-        <a href="/kontakt" class="text-link">
-          Kontaktirajte nas
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
+        <Button
+          href="/kontakt"
+          label="Kontaktirajte nas"
+          buttonType="secondary"
+        />
       </div>
       <div class="hero-location">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-          <circle cx="12" cy="10" r="2.5" />
-        </svg>
+        <LocationIcon class="location-icon" aria-hidden="true" />
 
         <span>
           Smederevska Palanka

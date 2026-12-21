@@ -171,6 +171,11 @@
   color: var(--color-brand-orange);
 }
 
+.location-icon {
+  width: 12px;
+  height: 12px;
+}
+
 @media (min-width: 1500px) {
   .hero-image {
     height: 540px;

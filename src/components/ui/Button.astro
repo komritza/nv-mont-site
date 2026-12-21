@@ -5,12 +5,13 @@ interface Props {
   label: string;
   href: string;
   className?: string;
+  buttonType?: "primary" | "secondary";
 }
 
-const { label, href, className = "" } = Astro.props;
+const { label, href, className = "", buttonType = "primary" } = Astro.props;
 ---
 
-<a href={href} class:list={["button", "button-primary", className]}>
+<a href={href} class:list={["button", `button-${buttonType}`, className]}>
   {label}
 
   <svg

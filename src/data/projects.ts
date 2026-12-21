@@ -69,14 +69,14 @@ export const projects: Project[] = [
     label: "Aluminijumska ograda",
     category: "ograde",
     image: aluminiumFenceImage,
-    featured: true,
+    featured: false,
   },
   {
     id: "pvc-i-aluminijumska-ograda",
     label: "PVC i aluminijumska ograda",
     category: "ograde",
     image: pvcAluminiumFenceImage,
-    featured: true,
+    featured: false,
   },
   {
     id: "metalna-ograda",
@@ -97,7 +97,7 @@ export const projects: Project[] = [
     label: "PVC stolarija",
     category: "pvc-stolarija",
     image: pvcJoineryImage,
-    featured: false,
+    featured: true,
   },
   {
     id: "pvc-stolarija-1",
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     label: "Aluminijumska ograda",
     category: "ograde",
     image: aluminiumFenceAltImage,
-    featured: false,
+    featured: true,
   },
   {
     id: "aluminijumska-klizna-kapija",
