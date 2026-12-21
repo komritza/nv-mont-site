@@ -3,6 +3,11 @@ import SiteLayout from "../../layouts/SiteLayout.astro";
 import ServicePage from "../../components/services/ServicePage.astro";
 import { services, type Service } from "../../data/services";
 import { getProjectsByCategories } from "../../data/projects";
+import {
+  buildBreadcrumbSchema,
+  buildServiceSchema,
+  toAbsoluteUrl,
+} from "../../data/seo";
 
 export function getStaticPaths() {
   return services.map((service) => ({
@@ -17,11 +22,20 @@ interface Props {
 
 const { service } = Astro.props;
 const relatedProjects = getProjectsByCategories(service.projectCategories);
+const pageUrl = toAbsoluteUrl(service.path);
+const jsonLd = [
+  buildServiceSchema(service),
+  buildBreadcrumbSchema([
+    { name: "Početna", url: toAbsoluteUrl("/") },
+    { name: service.title, url: pageUrl },
+  ]),
+];
 ---
 
 <SiteLayout
-  title={`${service.title} | NV Mont`}
-  description={service.description}
+  title={service.seoTitle}
+  description={service.seoDescription}
+  jsonLd={jsonLd}
 >
   <main>
     <ServicePage service={service} relatedProjects={relatedProjects} />

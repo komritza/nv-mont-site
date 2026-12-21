@@ -48,6 +48,10 @@ import LocationIcon from "../icons/LocationIcon.astro";
         src={heroImage}
         alt="NV Mont – aluminijumska kapija"
         class="hero-image"
+        loading="eager"
+        fetchpriority="high"
+        widths={[480, 760, 1120, 1600]}
+        sizes="(max-width: 850px) 100vw, 46vw"
       />
 
       <div class="hero-caption">

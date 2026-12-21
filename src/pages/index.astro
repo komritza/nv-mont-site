@@ -6,9 +6,15 @@ import Approach from "../components/sections/Approach.astro";
 import SelectedProjects from "../components/sections/SelectedProjects.astro";
 import WhyChooseUs from "../components/sections/WhyChooseUs.astro";
 import ContactCTA from "../components/sections/ContactCTA.astro";
+import { buildBusinessSchema, buildWebSiteSchema } from "../data/seo";
+
+const pageTitle = "PVC stolarija, ograde i nadstrešnice | NV Mont";
+const pageDescription =
+  "Izrada i montaža PVC stolarije, aluminijumskih i metalnih ograda, kapija, gelendera, nadstrešnica i čeličnih konstrukcija. Smederevska Palanka i cela Srbija.";
+const jsonLd = [buildBusinessSchema(), buildWebSiteSchema()];
 ---
 
-<SiteLayout>
+<SiteLayout title={pageTitle} description={pageDescription} jsonLd={jsonLd}>
   <main>
     <Hero />
     <Services />

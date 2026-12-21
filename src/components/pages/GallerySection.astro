@@ -101,7 +101,7 @@ const formatProjectCount = (count: number): string => {
               <span class="gallery-card-media">
                 <Image
                   src={project.image}
-                  alt={project.label}
+                  alt={project.alt ?? project.label}
                   class="gallery-card-image"
                   widths={[400, 640, 960]}
                   sizes="(max-width: 800px) 50vw, 33vw"

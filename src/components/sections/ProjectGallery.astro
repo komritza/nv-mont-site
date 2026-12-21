@@ -18,7 +18,17 @@ const { items, editorial = false } = Astro.props;
       href={`/galerija#${project.id}`}
       aria-label={`Pogledajte: ${project.label}`}
     >
-      <Image src={project.image} alt={project.label} class="project-image" />
+      <Image
+        src={project.image}
+        alt={project.alt ?? project.label}
+        class="project-image"
+        widths={[400, 640, 960]}
+        sizes={
+          editorial
+            ? "(max-width: 580px) 100vw, 38vw"
+            : "(max-width: 580px) 100vw, (max-width: 800px) 50vw, 33vw"
+        }
+      />
 
       <span class="project-hover" aria-hidden="true">
         <svg

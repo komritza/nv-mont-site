@@ -2,26 +2,71 @@
 import "../styles/global.css";
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
+import { seo, type JsonLdData } from "../data/seo";
 
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: "website" | "article";
+  noindex?: boolean;
+  jsonLd?: JsonLdData | JsonLdData[];
 }
 
 const {
-  title = "NV Mont | Vaša želja, naša briga.",
-  description = "PVC stolarija, aluminijumske i metalne ograde, kapije, nadstrešnice i čelične konstrukcije. Smederevska Palanka i cela Srbija.",
+  title = seo.defaultTitle,
+  description = seo.defaultDescription,
+  ogImage = seo.defaultOgImage,
+  ogImageAlt = seo.defaultOgImageAlt,
+  ogType = "website",
+  noindex = false,
+  jsonLd,
 } = Astro.props;
+
+const siteBase = Astro.site ?? new URL(seo.siteUrl);
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).href;
+const ogImageUrl = new URL(ogImage, siteBase).href;
+const jsonLdItems = jsonLd
+  ? Array.isArray(jsonLd)
+    ? jsonLd
+    : [jsonLd]
+  : [];
 ---
 
 <!doctype html>
 <html lang="sr-Latn">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={seo.siteName} />
+    <meta property="og:locale" content={seo.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,7 +76,14 @@ const {
       rel="stylesheet"
     />
 
-    <title>{title}</title>
+    {
+      jsonLdItems.map((schema) => (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(schema).replace(/</g, "\\u003c")}
+        />
+      ))
+    }
   </head>
 
   <body>

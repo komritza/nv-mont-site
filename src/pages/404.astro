@@ -1,0 +1,128 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Eyebrow from "../components/ui/Eyebrow.astro";
+import Button from "../components/ui/Button.astro";
+import ArrowUpRight from "../components/ui/ArrowUpRight.astro";
+---
+
+<SiteLayout
+  title="Stranica nije pronađena (404) | NV Mont"
+  description="Tražena stranica na sajtu NV Mont nije pronađena. Vratite se na početnu stranicu, pogledajte galeriju radova ili nas kontaktirajte."
+  noindex={true}
+>
+  <main>
+    <section class="not-found">
+      <div class="container">
+        <div class="not-found-inner">
+          <Eyebrow label="GREŠKA 404" color="var(--color-charcoal)" />
+
+          <p class="not-found-code" aria-hidden="true">
+            404
+          </p>
+
+          <h1>
+            Stranica nije pronađena<span class="accent-text">.</span>
+          </h1>
+
+          <p class="not-found-description">
+            Stranica koju tražite možda je premeštena ili više ne postoji.
+            Vratite se na početnu stranicu, pogledajte naše radove ili nas
+            kontaktirajte.
+          </p>
+
+          <div class="not-found-actions">
+            <Button href="/" label="Nazad na početnu" />
+
+            <div class="not-found-links">
+              <Button
+                label="Galerija radova"
+                className="not-found-link"
+                href="/galerija"
+                buttonType="secondary"
+                backgroundColor="var(--color-charcoal)"
+              />
+
+              <Button
+                label="Kontaktirajte nas"
+                className="not-found-link"
+                href="/kontakt"
+                buttonType="primary"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .not-found {
+    padding: 72px 0 96px;
+  }
+
+  .not-found-inner {
+    max-width: 680px;
+    margin-inline: 0;
+  }
+
+  .not-found-code {
+    margin-bottom: 12px;
+    color: var(--color-brand-red);
+    font-family: var(--font-heading);
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .not-found h1 {
+    font-size: clamp(46px, 6.5vw, 84px);
+    letter-spacing: -0.6px;
+  }
+
+  .not-found-description {
+    max-width: 52ch;
+    margin-top: 22px;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 32px;
+    margin-top: 36px;
+  }
+
+  .not-found-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+  }
+
+  @media (max-width: 800px) {
+    .not-found {
+      padding: 48px 0 72px;
+    }
+  }
+
+  @media (max-width: 580px) {
+    .not-found {
+      padding: 36px 0 60px;
+    }
+
+    .not-found-actions {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .not-found-actions :global(.button) {
+      width: 100%;
+    }
+  }
+</style>

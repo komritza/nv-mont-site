@@ -27,7 +27,10 @@ export interface Service {
   slug: string;
   path: string;
   title: string;
+  seoTitle: string;
+  seoDescription: string;
   image: ImageMetadata;
+  imageAlt: string;
   headline: string;
   description: string;
   projectCategories: ProjectCategory[];
@@ -41,7 +44,11 @@ export const services: Service[] = [
     slug: "pvc-stolarija",
     path: "/usluge/pvc-stolarija",
     title: "PVC stolarija",
+    seoTitle: "PVC stolarija po meri | NV Mont",
+    seoDescription:
+      "Izrada i montaža PVC stolarije po meri — PVC prozori, ulazna i balkonska vrata, roletne i komarnici. NV Mont, Smederevska Palanka i cela Srbija.",
     image: pvcImage,
+    imageAlt: "Zastakljena terasa sa braon PVC stolarijom i spoljnim roletnama",
     headline: "PVC stolarija po meri vašeg prostora.",
     description:
       "Prozori, vrata, roletne i komarnici izrađeni prema potrebama vašeg prostora.",
@@ -60,7 +67,12 @@ export const services: Service[] = [
     slug: "ograde-kapije-gelenderi",
     path: "/usluge/ograde-kapije-gelenderi",
     title: "Ograde, kapije i gelenderi",
+    seoTitle: "Aluminijumske i metalne ograde, kapije i gelenderi | NV Mont",
+    seoDescription:
+      "Aluminijumske i metalne ograde, klizne i dvokrilne kapije i gelenderi po meri. Kvalitetna izrada i montaža — NV Mont, Smederevska Palanka i cela Srbija.",
     image: gateImage,
+    imageAlt:
+      "Tamna klizna aluminijumska kapija sa horizontalnim letvicama na betonskom prilazu",
     headline: "Ograde i kapije koje spajaju sigurnost i estetiku.",
     description:
       "Aluminijumska i metalna rešenja koja spajaju funkcionalnost, sigurnost i estetiku.",
@@ -80,7 +92,12 @@ export const services: Service[] = [
     slug: "nadstresnice",
     path: "/usluge/nadstresnice",
     title: "Nadstrešnice",
+    seoTitle: "Izrada nadstrešnica po meri | NV Mont",
+    seoDescription:
+      "Izrada i montaža nadstrešnica po meri za terase, dvorišta i automobile. Funkcionalna i estetska rešenja — NV Mont, Smederevska Palanka i cela Srbija.",
     image: canopyImage,
+    imageAlt:
+      "Konzolna metalna nadstrešnica tamne konstrukcije postavljena na fasadu objekta",
     headline: "Funkcionalne nadstrešnice, izrađene po vašoj meri.",
     description:
       "Praktična i estetska rešenja za terase, dvorišta i parking prostore.",
@@ -98,7 +115,12 @@ export const services: Service[] = [
     slug: "celicne-konstrukcije",
     path: "/usluge/celicne-konstrukcije",
     title: "Čelične konstrukcije",
+    seoTitle: "Izrada čeličnih konstrukcija | NV Mont",
+    seoDescription:
+      "Izrada i montaža čeličnih konstrukcija manjih i srednjih gabarita po meri vašeg projekta. NV Mont, Smederevska Palanka i cela Srbija.",
     image: steelStructureSmallImage,
+    imageAlt:
+      "Čelična konstrukcija sa rešetkastim krovnim nosačima i limenim krovom na betonskoj ploči",
     headline: "Čelične konstrukcije prilagođene vašem projektu.",
     description: "Izrada i montaža čeličnih konstrukcija manjih gabarita.",
     projectCategories: ["celicne-konstrukcije"],

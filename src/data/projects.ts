@@ -51,6 +51,7 @@ export const galleryCategories: GalleryCategory[] = [
 export interface Project {
   id: string;
   label: string;
+  alt?: string;
   category: ProjectCategory;
   image: ImageMetadata;
   featured: boolean;
@@ -67,6 +68,7 @@ export const projects: Project[] = [
   {
     id: "aluminijumska-ograda",
     label: "Aluminijumska ograda",
+    alt: "Tamnosiva aluminijumska ograda i kapija sa dekorativnim geometrijskim izrezima između kamenih stubova",
     category: "ograde",
     image: aluminiumFenceImage,
     featured: false,
@@ -88,6 +90,7 @@ export const projects: Project[] = [
   {
     id: "aluminijumska-kapija-1",
     label: "Aluminijumska kapija",
+    alt: "Tamnosiva dvokrilna aluminijumska kapija sa horizontalnim letvicama između zidanih stubova",
     category: "kapije",
     image: aluminiumGateImage,
     featured: true,
@@ -95,6 +98,7 @@ export const projects: Project[] = [
   {
     id: "pvc-stolarija",
     label: "PVC stolarija",
+    alt: "Zastakljena terasa sa braon PVC stolarijom i spoljnim roletnama",
     category: "pvc-stolarija",
     image: pvcJoineryImage,
     featured: true,
@@ -102,6 +106,7 @@ export const projects: Project[] = [
   {
     id: "pvc-stolarija-1",
     label: "PVC stolarija",
+    alt: "Beli PVC prozori, balkonska vrata i roletne ugrađeni na kući u izgradnji",
     category: "pvc-stolarija",
     image: pvcJoineryAltImage,
     featured: false,
@@ -109,6 +114,7 @@ export const projects: Project[] = [
   {
     id: "aluminijumska-kapija",
     label: "Aluminijumska kapija",
+    alt: "Tamna klizna aluminijumska kapija sa horizontalnim letvicama na betonskom prilazu",
     category: "kapije",
     image: aluminiumGateAltImage,
     featured: false,
@@ -116,6 +122,7 @@ export const projects: Project[] = [
   {
     id: "nadstresnica",
     label: "Nadstrešnica",
+    alt: "Konzolna metalna nadstrešnica tamne konstrukcije postavljena na fasadu objekta",
     category: "nadstresnice",
     image: canopyImage,
     featured: false,
@@ -123,6 +130,7 @@ export const projects: Project[] = [
   {
     id: "celicna-konstrukcija",
     label: "Čelična konstrukcija",
+    alt: "Tamna čelična konstrukcija sa dvovodnim krovom iznad kamenog prilaza u dvorištu",
     category: "celicne-konstrukcije",
     image: steelStructureImage,
     featured: false,
@@ -165,6 +173,7 @@ export const projects: Project[] = [
   {
     id: "aluminijumska-ograda-2",
     label: "Aluminijumska ograda",
+    alt: "Tamna aluminijumska ograda sa horizontalnim letvicama između kamenih stubova",
     category: "ograde",
     image: aluminiumFenceAltImage,
     featured: true,
@@ -214,6 +223,7 @@ export const projects: Project[] = [
   {
     id: "celicna-konstrukcija-1",
     label: "Čelična konstrukcija",
+    alt: "Čelična konstrukcija sa rešetkastim krovnim nosačima i limenim krovom na betonskoj ploči",
     category: "celicne-konstrukcije",
     image: steelStructureAltImage,
     featured: false,

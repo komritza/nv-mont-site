@@ -60,8 +60,10 @@ const headlineText = hasTrailingPeriod
         <div class="service-hero-media">
           <Image
             src={service.image}
-            alt={service.title}
+            alt={service.imageAlt}
             class="service-hero-image"
+            loading="eager"
+            fetchpriority="high"
             widths={[480, 760, 1200]}
             sizes="(max-width: 850px) 100vw, 46vw"
           />
