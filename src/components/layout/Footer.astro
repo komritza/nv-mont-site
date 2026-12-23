@@ -3,7 +3,7 @@ import "./Footer.css";
 
 import { navigationItems } from "../../data/navigation";
 import { services } from "../../data/services";
-import { contact } from "../../data/contact";
+import { contact, companyInfo } from "../../data/contact";
 import Logo from "../ui/Logo.astro";
 
 const exploreLinks = navigationItems.filter((item) => item.href !== "/usluge");
@@ -18,7 +18,7 @@ const currentYear = new Date().getFullYear();
       <Logo />
 
       <p>
-        Izrada i montaža PVC stolarije,
+        Montaža PVC stolarije,
         <br />
         aluminijumskih i metalnih rešenja.
         <br />
@@ -67,6 +67,8 @@ const currentYear = new Date().getFullYear();
         </svg>
       </a>
 
+      <a href={contact.emailLink}>{contact.email}</a>
+
       <a href={contact.mapsLink} target="_blank" rel="noopener noreferrer">
         Smederevska Palanka, Srbija
       </a>
@@ -91,11 +93,20 @@ const currentYear = new Date().getFullYear();
         </a>
       </div>
     </div>
+
+    <!-- Company -->
+    <div class="footer-column footer-company">
+      <h3>PODACI O FIRMI</h3>
+      <span>{companyInfo.name}</span>
+      <span>Sedište: {companyInfo.headquarters}</span>
+      <span>PIB: {companyInfo.pib}</span>
+      <span>Matični broj: {companyInfo.registrationNumber}</span>
+    </div>
   </div>
 
   <!-- Bottom bar -->
   <div class="container footer-bottom">
-    <span>© {currentYear} NV Mont. Sva prava zadržana.</span>
+    <span>© {currentYear} NV Mont 2023. Sva prava zadržana.</span>
     <span>Sa pažnjom. Od ideje do montaže.</span>
   </div>
 </footer>
